@@ -17,7 +17,7 @@ public class Uncompress implements IHuffConstants {
     }
 
     public int start(BitInputStream in, BitOutputStream out) throws IOException {
-        viewer.showMessage("6Starting uncompression...");
+        viewer.showMessage("Starting uncompression...");
         int magicNumber = in.readBits(BITS_PER_INT);
         if (magicNumber != MAGIC_NUMBER) {
             viewer.showError("Error Reading Compressed File. File did not start with the huff magic number.");
@@ -42,7 +42,6 @@ public class Uncompress implements IHuffConstants {
 
     public TreeNode readTreeHelp(BitInputStream bin, int totalLength) throws IOException {
         if (bitsRead >= totalLength) {
-            // Should not happen in a valid tree, but safe to return null or handle error
             return null;
         }
 
@@ -71,20 +70,12 @@ public class Uncompress implements IHuffConstants {
         PriorityQueue pq = tree.createQueueDecode(map);
         TreeNode root = tree.createTree(pq);
         Map<Integer, String> encodingTable = tree.getEncodingTable(root);
-        printFreqsAndCodes(map, encodingTable);
         int returned = uncompressFile(in, out, root);
         in.close();
         out.close();
         return returned;
     }
 
-    public void printFreqsAndCodes(Map<Integer, Integer> freqMap, Map<Integer, String> encodingTable) {
-        for (int key : freqMap.keySet()) {
-            if (freqMap.get(key) != 0) {
-                System.out.println("value: " + key + ", value as char: " + (char) key + ", frequency: " + freqMap.get(key) + ", new code " + encodingTable.get(key));
-            }
-        }
-    }
 
     private String intToBitBinary(int value) {
         String s = Integer.toBinaryString(value);

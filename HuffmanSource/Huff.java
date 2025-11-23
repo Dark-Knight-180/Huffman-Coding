@@ -25,6 +25,6 @@ public class Huff {
         sv.setModel(proc);    
         if (sv instanceof TextHuffViewer) {
             ((TextHuffViewer) sv).start();
-        }
+        } 
     }
 }

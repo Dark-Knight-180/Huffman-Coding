@@ -116,7 +116,6 @@ public class SimpleHuffProcessor implements IHuffProcessor {
         BitInputStream bin = new BitInputStream(in);
         int bitsWritten = 0;
         Compress compressor = new Compress(encodingTable, freqMap);
-        System.out.println(encodingTable);
 
         if (headerFormat == STORE_TREE) {
             bitsWritten = compressor.compressTreeFile(bin, bout, headerFormat, flattenedTree);
